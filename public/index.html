@@ -618,6 +618,7 @@ function renderAddStudents(){
     if(!expected.every(h=>header.includes(h))){ resultEl.innerHTML='<span class="text-red-600">Missing required headers</span>'; return; }
     let success=0, errors=[];
     for(let i=1;i<lines.length;i++){
+      console.log(lines[i]);
       const cols = lines[i].split(/\t|,/).map(c=>c.trim());
       if(cols.length < header.length){ errors.push(`Row ${i+1}: columns mismatch`); continue; }
       const obj={}; header.forEach((h,idx)=>obj[h]=cols[idx]??'');
@@ -626,9 +627,9 @@ function renderAddStudents(){
       if(state.students.some(s=>s.regNo===reg)){ errors.push(`Row ${i+1} ${reg} exists`); continue; }
       const newS={
         regNo:reg, name:obj['NAME'], class: obj['CLASS']||'N/A',
-        fullFees: Number(obj['FULLFEES'])||0,
-        requiredPayment: Number(obj['REQUIREDPAYMENT'])||Number(obj['FULLFEES'])||0,
-        amountPaid: Number(obj['AMOUNTPAID'])||0,
+        fullFees: Number(obj['FULLFEES']) ? obj['FULLFEES'] : 0,
+        requiredPayment: Number(obj['REQUIREDPAYMENT']) ? obj['REQUIREDPAYMENT'] : 0,
+        amountPaid: Number(obj['AMOUNTPAID']) ? obj['AMOUNTPAID'] : 0,
         isScholarship: (obj['ISSCHOLARSHIP']||'').toString().toUpperCase()==='TRUE',
         feesPaid:0, photo:'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png',
         meals:{breakfast:false,lunch:false,supper:false}, onProbation:false, probationUntil:null, qrCode:generateQRCodeData(reg)
@@ -637,6 +638,7 @@ function renderAddStudents(){
       state.students.push(newS); 
       success++;
     }
+    console.log(state.students);
     await saveData(); 
     resultEl.innerHTML = `<span class="text-green-700">${success} added</span>` + (errors.length? `<div class="text-red-600">${errors.length} errors<br>${errors.join('<br>')}</div>`:'');
   });
