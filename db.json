@@ -1,0 +1,56 @@
+{
+  "students": [
+    {
+      "regNo": "1010203822",
+      "name": "Abang Monica Ruth",
+      "class": "S.1 C",
+      "fullFees": 430,
+      "requiredPayment": 430,
+      "amountPaid": 430,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1010203822"
+    },
+    {
+      "regNo": "TES",
+      "name": "test",
+      "class": "s.3",
+      "fullFees": 6000,
+      "requiredPayment": 56000,
+      "amountPaid": 500,
+      "isScholarship": false,
+      "feesPaid": 1,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-TES"
+    }
+  ],
+  "dailyMeals": {
+    "breakfast": [],
+    "lunch": [],
+    "supper": []
+  },
+  "adminSettings": {
+    "minPaymentPercentage": 100,
+    "defaultProbationDays": 7
+  },
+  "passwords": {
+    "adminHash": "7676aaafb027c825bd9abab78b234070e702752f625b752e55e55b48e607e358",
+    "staffHash": "b5465d786a2b98bbd4b8b798da4f86b34c52f64dc9a382b50c0fdb0f73f8baf1"
+  },
+  "lastMealDate": "Sun Oct 19 2025"
+}

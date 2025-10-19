@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Angelika Secondary School — Meal Card System</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Add a favicon -->
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Noun_school_584880.svg/32px-Noun_school_584880.svg.png">
+  <style>
+    :root{
+      --accent:#0b69b6;
+      --card-w:360px;
+    }
+    html,body{height:100%}
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+      margin:0;padding:18px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .container{max-width:1100px;margin:0 auto;background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    .meal-card{background:linear-gradient(180deg, #0b5394, #0b69b6);color:#fff;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center;width:var(--card-w);min-height:130px;box-shadow:0 6px 18px rgba(0,0,0,0.08);position:relative;overflow:hidden}
+    .photo{width:74px;height:74px;border-radius:9999px;border:3px solid rgba(255,255,255,0.9);object-fit:cover}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--card-w),1fr));gap:14px;align-items:start}
+    .typeahead-dropdown{position:absolute;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.08);z-index:60;width:100%;max-height:260px;overflow:auto}
+    .typeahead-item{padding:10px 12px;cursor:pointer}
+    .typeahead-item:hover,.typeahead-item.active{background:#f3f4f6}
+    .modal{background:rgba(0,0,0,0.45)}
+    .modal.hidden{opacity:0;pointer-events:none}
+    .font-poppins {
+      font-family: 'Poppins', sans-serif;
+    }
+    /* Print page layout for 4 cards per A4 */
+    #printable-served-container.print-visible { display: block !important; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #fff; z-index: 9999; overflow: auto; }
+    .print-page{width:210mm;height:297mm;box-sizing:border-box;padding:16mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:6mm;page-break-after:always}
+    .print-page:last-child { page-break-after: avoid; }
+    .print-card{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+    @media print{
+      body > *:not(#printable-served-container) { display: none !important; }
+      #printable-served-container { display: block !important; position: static !important; background: #fff !important; z-index: auto !important; }
+      body { background: #fff; padding: 0; margin: 0; }
+      .container { box-shadow: none; padding: 0; border-radius: 0; }
+      .print-page { padding: 16mm !important; }
+      .meal-card { box-shadow: none; border: 1px solid #ccc; }
+      .no-print-bg {
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+
+    @media (max-width:640px){
+      :root{--card-w:calc(100% - 40px)}
+      .container{padding:12px;margin:6px}
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="container" id="app-container"></div>
+  </div>
+
+  <!-- ALERT -->
+  <div id="alert-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="bg-white p-5 rounded-lg w-full max-w-sm shadow">
+      <h3 id="alert-title" class="text-lg font-semibold mb-2"></h3>
+      <div id="alert-message" class="text-sm text-gray-700 mb-4"></div>
+      <div class="flex justify-end">
+        <button id="alert-close-btn" class="px-4 py-2 bg-blue-600 text-white rounded">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBATION -->
+  <div id="probation-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="bg-white p-5 rounded-lg w-full max-w-sm shadow">
+      <h3 class="text-lg font-semibold mb-2">Set Probation Days</h3>
+      <p class="text-sm text-gray-600 mb-3">Student: <strong id="probation-student-name"></strong></p>
+      <input id="probation-days-input" type="number" class="w-full p-2 border rounded mb-4" min="1" value="7" />
+      <div class="flex justify-end gap-2">
+        <button id="cancel-probation" class="px-3 py-2 bg-gray-200 rounded">Cancel</button>
+        <button id="save-probation" class="px-3 py-2 bg-blue-600 text-white rounded">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCANNER -->
+  <div id="scanner-modal" class="modal fixed inset-0 z-50 hidden items-center justify-center">
+    <div class="bg-white p-5 rounded-lg w-full max-w-lg shadow">
+      <h3 class="text-lg font-semibold mb-3 text-center">Scan Student Meal Card (QR)</h3>
+      <div class="relative w-full" style="aspect-ratio:16/9;background:#efefef;border-radius:8px;overflow:hidden">
+        <video id="video-feed" class="w-full h-full object-cover"></video>
+        <canvas id="canvas-feed" class="hidden"></canvas>
+      </div>
+      <div id="scan-result" class="mt-3 text-center text-sm"></div>
+      <div class="flex justify-between items-center mt-3">
+        <select id="scanner-meal-select" class="p-2 border rounded">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch" selected>Lunch</option>
+          <option value="supper">Supper</option>
+        </select>
+        <div class="flex gap-2">
+          <button id="scanner-close-btn" class="px-4 py-2 bg-red-500 text-white rounded">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- printable container used to hold pages -->
+  <div id="printable-served-container" class="no-print" style="display:none;">
+    <div id="printable-served"></div>
+  </div>
+
+<script>
+/* ------------------------------
+   State & DOM refs
+   ------------------------------ */
+const appContainer = document.getElementById('app-container');
+const alertModal = document.getElementById('alert-modal');
+const alertTitle = document.getElementById('alert-title');
+const alertMessage = document.getElementById('alert-message');
+const alertCloseBtn = document.getElementById('alert-close-btn');
+const probationModal = document.getElementById('probation-modal');
+const scannerModal = document.getElementById('scanner-modal');
+const videoFeed = document.getElementById('video-feed');
+const canvasFeed = document.getElementById('canvas-feed');
+const scanResultDiv = document.getElementById('scan-result');
+
+let state = {
+  currentView:'start',
+  students:[],
+  dailyMeals:{breakfast:[], lunch:[], supper:[]},
+  minPaymentPercentage:75,
+  defaultProbationDays:7,
+  passwords: {},
+  videoStream:null,
+  animationFrame:null,
+  isScanning:false
+};
+
+/* helpers */
+const showAlert = (title, message) => {
+  alertTitle.textContent = title;
+  alertMessage.innerHTML = typeof message === 'string' ? message : JSON.stringify(message);
+  alertModal.classList.remove('hidden');
+};
+const hideAlert = () => alertModal.classList.add('hidden');
+alertCloseBtn.addEventListener('click', hideAlert);
+
+async function hashString(text){
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  const bytes = Array.from(new Uint8Array(digest));
+  return bytes.map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+/* persistence */
+async function postData(endpoint, body, errorMessage) {
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!response.ok) {
+      throw new Error(`Server responded with ${response.status}`);
+    }
+  } catch (error) {
+    console.error(`Failed to save to ${endpoint}:`, error);
+    showAlert('Save Error', `${errorMessage}: ${error.message}`);
+  }
+}
+
+const saveData = () => postData('/api/students', state.students, 'Could not save student data');
+const saveDailyMeals = () => postData('/api/daily-meals', state.dailyMeals, 'Could not save meal data');
+const saveAdminSettings = () => postData('/api/admin-settings', { minPaymentPercentage: state.minPaymentPercentage, defaultProbationDays: state.defaultProbationDays }, 'Could not save admin settings');
+
+function generateQRCodeData(regNo){ return `MEALCARD-${regNo}`; }
+
+async function loadData(){
+  try {
+    const response = await fetch('/api/data');
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const data = await response.json();
+
+    state.students = data.students || [];
+    state.dailyMeals = data.dailyMeals || { breakfast: [], lunch: [], supper: [] };
+    state.minPaymentPercentage = data.adminSettings?.minPaymentPercentage ?? 75;
+    state.defaultProbationDays = data.adminSettings?.defaultProbationDays ?? 7;
+    state.passwords = data.passwords || {};
+
+    state.students.forEach(st=>{
+      if(!st.qrCode) st.qrCode = generateQRCodeData(st.regNo);
+      if(!st.meals) st.meals = {breakfast:false,lunch:false,supper:false};
+      if(!st.photo) st.photo = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
+    });
+
+    state.students.forEach(s => getEligibilityStatus(s));
+    // No initial saveData() call needed as we just loaded from the source of truth
+
+  } catch (error) {
+    console.error('Failed to load initial data:', error);
+    showAlert('Loading Error', 'Could not load data from the server. Please check the connection and refresh the page.');
+  }
+}
+
+/* eligibility & serve logic */
+function getEligibilityStatus(student){
+  const requiredAmount = student.requiredPayment ?? student.fullFees ?? 0;
+  let percentagePaid = requiredAmount > 0 ? Math.round((student.amountPaid / requiredAmount) * 100) : 100;
+  student.feesPaid = percentagePaid;
+  if(student.onProbation && student.probationUntil){
+    if(new Date(student.probationUntil) > new Date()) return 'on-probation';
+    student.onProbation = false; student.probationUntil = null;
+  }
+  if(student.isScholarship) return 'eligible';
+  return percentagePaid >= state.minPaymentPercentage ? 'eligible' : 'ineligible';
+}
+
+async function serveMeal(regNo, mealTime){
+  const student = state.students.find(s => s.regNo.toUpperCase() === regNo.toUpperCase());
+  if(!student) return { success:false, message:'Student not found', type:'notfound' };
+  const status = getEligibilityStatus(student);
+  if(status === 'ineligible') return { success:false, message:`${student.name} is INELIGIBLE (${student.feesPaid}% paid)`, student, type:'ineligible' };
+  if(state.dailyMeals[mealTime].includes(student.regNo)) return { success:false, message:`${student.name} already served ${mealTime} today`, student, type:'served' };
+  state.dailyMeals[mealTime].push(student.regNo);
+  student.meals[mealTime] = true;
+  await saveDailyMeals();
+  return { success:true, message:`${student.name} served ${mealTime}`, student, type:'success' };
+}
+
+/* reset daily meals */
+async function resetDailyMeals(clearProbation=false){
+  try {
+    const response = await fetch('/api/reset-daily-meals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clearProbation })
+    });
+    if (!response.ok) throw new Error('Failed to reset daily meals on server');
+
+    // Also update client state
+    state.students.forEach(s => {
+      s.meals = { breakfast:false, lunch:false, supper:false };
+      if(clearProbation){ s.onProbation=false; s.probationUntil=null; }
+    });
+    state.dailyMeals = { breakfast:[], lunch:[], supper:[] };
+
+    // Update last meal date on server
+    const today = new Date().toDateString();
+    await fetch('/api/last-meal-date', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date: today })
+    });
+
+  } catch (error) {
+    console.error('Failed to reset daily meals:', error);
+    showAlert('Reset Error', 'Could not reset daily meals on the server.');
+  }
+}
+
+/* render helpers */
+function formatStudentRow(student){
+  const status = getEligibilityStatus(student);
+  let statusColor='bg-red-500 text-white', statusText='Ineligible';
+  if(status==='eligible'){ statusColor='bg-green-500 text-white'; statusText='Eligible'; }
+  if(status==='on-probation'){ statusColor='bg-yellow-500 text-gray-800'; statusText=`Probation (until ${new Date(student.probationUntil).toLocaleDateString()})`; }
+  // Note: changed "Program" column label to "Class" in table header elsewhere
+  return `
+    <tr class="border-b hover:bg-gray-50">
+      <td class="p-3 text-sm font-medium">${student.regNo}</td>
+      <td class="p-3 text-sm">${student.name}</td>
+      <td class="p-3 text-sm">${student.class || ''}</td>
+      <td class="p-3"><span class="p-1.5 text-xs rounded ${statusColor}">${statusText}</span></td>
+      <td class="p-3">${student.feesPaid}%</td>
+      <td class="p-3 space-x-2">
+        <button data-reg="${student.regNo}" class="edit-fees btn px-2 py-1 bg-blue-500 text-white text-xs rounded">Edit</button>
+        <button data-reg="${student.regNo}" class="probation-toggle btn px-2 py-1 ${student.onProbation ? 'bg-gray-500' : 'bg-yellow-500'} text-white text-xs rounded">${student.onProbation ? 'End Probation' : 'Set Probation'}</button>
+        <button data-reg="${student.regNo}" class="delete-student btn px-2 py-1 bg-red-500 text-white text-xs rounded">Delete</button>
+      </td>
+    </tr>
+  `;
+}
+
+/* ------------------------------
+   Views: Start
+   ------------------------------ */
+function renderStartView(){
+    appContainer.innerHTML = `
+    <div class="text-center p-4 sm:p-10">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Noun_school_584880.svg/1024px-Noun_school_584880.svg.png" class="mx-auto h-20 mb-4 text-blue-600" alt="School Logo" />
+        <h1 class="text-4xl font-bold text-gray-800 font-poppins">Angelika Secondary School</h1>
+        <p class="text-xl text-gray-600 mb-10 font-poppins font-semibold">Meal Card Management System</p>
+
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Student Card -->
+            <div id="student-btn" class="p-6 bg-white/70 backdrop-blur-sm border border-blue-200 rounded-xl text-center cursor-pointer hover:bg-blue-100 hover:shadow-xl transition-all duration-300">
+                <h2 class="text-xl font-bold text-blue-800 font-poppins">Student</h2>
+                <p class="text-sm text-blue-600 mt-2">View and print your personal meal card.</p>
+            </div>
+
+            <!-- Staff Card -->
+            <div id="staff-btn" class="p-6 bg-white/70 backdrop-blur-sm border border-green-200 rounded-xl text-center cursor-pointer hover:bg-green-100 hover:shadow-xl transition-all duration-300">
+                <h2 class="text-xl font-bold text-green-800 font-poppins">Meal Point Staff</h2>
+                <p class="text-sm text-green-600 mt-2">Verify students and serve meals using the QR scanner.</p>
+            </div>
+
+            <!-- Admin Card -->
+            <div id="admin-btn" class="p-6 bg-white/70 backdrop-blur-sm border border-gray-300 rounded-xl text-center cursor-pointer hover:bg-gray-100 hover:shadow-xl transition-all duration-300">
+                <h2 class="text-xl font-bold text-gray-800 font-poppins">Accountant (Admin)</h2>
+                <p class="text-sm text-gray-600 mt-2">Manage student data, fees, and system settings.</p>
+            </div>
+        </div>
+    </div>
+    `;
+
+  document.getElementById('student-btn').addEventListener('click', ()=>{ state.currentView='student'; renderApp(); });
+  document.getElementById('staff-btn').addEventListener('click', ()=>{ state.currentView='staff-login'; renderApp(); });
+  document.getElementById('admin-btn').addEventListener('click', ()=>{ state.currentView='admin-login'; renderApp(); });
+}
+
+/* ------------------------------
+   Login views
+   ------------------------------ */
+function renderLoginView(kind){
+  const isAdmin = kind === 'admin';
+  appContainer.innerHTML = `
+    <div class="p-6 max-w-md mx-auto">
+      <div class="flex justify-between items-center mb-4">
+        <button id="back-home" class="text-gray-500">Home</button>
+      </div>
+      <h2 class="text-xl font-bold mb-4">${isAdmin ? 'Admin Login' : 'Staff Login'}</h2>
+      <label class="text-sm font-semibold">Password</label>
+      <input id="login-pass" type="password" class="w-full p-3 border rounded mt-2 mb-4" />
+      <button id="login-btn" class="w-full px-4 py-2 bg-blue-600 text-white rounded">${isAdmin ? 'Admin Login' : 'Staff Login'}</button>
+   
+    </div>
+  `;
+  document.getElementById('back-home').addEventListener('click', ()=>{ state.currentView='start'; renderApp(); });
+  document.getElementById('login-btn').addEventListener('click', async () => {
+    const pass = document.getElementById('login-pass').value || '';
+    const h = await hashString(pass);
+    const correctHash = isAdmin ? state.passwords.adminHash : state.passwords.staffHash;
+    if(h === correctHash){
+      state.currentView = isAdmin ? 'admin' : 'staff';
+      renderApp();
+    } else {
+      showAlert('Login failed','Invalid password.');
+    }
+  });
+}
+
+/* ------------------------------
+   Admin Dashboard
+   ------------------------------ */
+function renderAdminView(){
+  const breakfastCount = state.dailyMeals.breakfast.length;
+  const lunchCount = state.dailyMeals.lunch.length;
+  const supperCount = state.dailyMeals.supper.length;
+
+  appContainer.innerHTML = `
+    <div class="p-4">
+      <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Angelika SS Accountant Panel</h2>
+        <div class="flex gap-2"><button id="admin-logout" class="px-3 py-2 bg-red-500 text-white rounded">Logout</button></div>
+      </div>
+      <div class="flex gap-2 border-b border-gray-200 mb-4 overflow-x-auto">
+        <button id="tab-overview" class="tab-btn px-4 py-2 text-gray-700">Overview</button>
+        <button id="tab-students" class="tab-btn px-4 py-2 text-gray-700">Students & Fees</button>
+        <button id="tab-add" class="tab-btn px-4 py-2 text-gray-700">Add Students</button>
+        <button id="tab-print" class="tab-btn px-4 py-2 text-gray-700">Manage & Print Cards</button>
+        <button id="tab-settings" class="tab-btn px-4 py-2 text-gray-700">Settings</button>
+      </div>
+      <div id="overview-content" class="tab-content hidden"></div>
+      <div id="students-content" class="tab-content hidden"></div>
+      <div id="add-content" class="tab-content hidden"></div>
+      <div id="print-content" class="tab-content hidden"></div>
+      <div id="settings-content" class="tab-content hidden"></div>
+    </div>
+  `;
+
+  document.getElementById('admin-logout').addEventListener('click', ()=>{ state.currentView='start'; renderApp(); });
+
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  function switchTab(id){
+    tabButtons.forEach(b=>b.classList.remove('text-blue-600','border-b','border-blue-600'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.add('hidden'));
+    document.getElementById('tab-'+id).classList.add('text-blue-600','border-b','border-blue-600');
+    document.getElementById(id+'-content').classList.remove('hidden');
+    if(id==='overview') renderOverview();
+    if(id==='students') renderStudentsList();
+    if(id==='add') renderAddStudents();
+    if(id==='print') renderPrintView();
+    if(id==='settings') renderSettings();
+  }
+  tabButtons.forEach(b=>b.addEventListener('click', ()=>switchTab(b.id.replace('tab-',''))));
+  switchTab('overview');
+}
+
+/* Overview */
+function renderOverview(){
+  const eligibleCount = state.students.filter(s=>getEligibilityStatus(s)==='eligible').length;
+  const probationCount = state.students.filter(s=>getEligibilityStatus(s)==='on-probation').length;
+  const ineligibleCount = state.students.length - eligibleCount - probationCount;
+  const servedBreakfast = state.dailyMeals.breakfast.length;
+  const servedLunch = state.dailyMeals.lunch.length;
+  const servedSupper = state.dailyMeals.supper.length;
+  document.getElementById('overview-content').innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-blue-50 p-4 rounded shadow"><p class="text-sm text-blue-600">Total Students</p><p class="text-2xl font-bold">${state.students.length}</p></div>
+      <div class="bg-green-50 p-4 rounded shadow"><p class="text-sm text-green-600">Eligible</p><p class="text-2xl font-bold">${eligibleCount}</p></div>
+      <div class="bg-red-50 p-4 rounded shadow"><p class="text-sm text-red-600">Ineligible</p><p class="text-2xl font-bold">${ineligibleCount}</p></div>
+    </div>
+
+    <h4 class="font-semibold mb-2">Today's Meal Service Log (${new Date().toLocaleDateString()})</h4>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-yellow-50 p-4 rounded shadow"><p class="text-sm">Breakfast Served</p><p class="text-xl font-bold">${servedBreakfast}</p></div>
+      <div class="bg-indigo-50 p-4 rounded shadow"><p class="text-sm">Lunch Served</p><p class="text-xl font-bold">${servedLunch}</p></div>
+      <div class="bg-purple-50 p-4 rounded shadow"><p class="text-sm">Supper Served</p><p class="text-xl font-bold">${servedSupper}</p></div>
+    </div>
+  `;
+}
+
+/* Students & Fees */
+function renderStudentsList(){
+  const container = document.getElementById('students-content');
+  const rows = state.students.map(s=>formatStudentRow(s)).join('');
+  container.innerHTML = `
+    <div class="mb-4 flex gap-2 items-center">
+      <input id="search-input" class="p-2 border rounded flex-grow" placeholder="Search name, reg no, or class" />
+      <select id="filter-select" class="p-2 border rounded">
+        <option value="all">All Students</option>
+        <option value="eligible">Eligible</option>
+        <option value="ineligible">Ineligible</option>
+        <option value="on-probation">On Probation</option>
+      </select>
+      <button id="reset-all-clear" class="px-3 py-2 bg-red-600 text-white rounded">Reset All (Clear Probation)</button>
+      <button id="export-all-students-csv" class="px-3 py-2 bg-teal-600 text-white rounded">Export All Students (CSV)</button>
+      <select id="quick-export-meal" class="p-2 border rounded">
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch" selected>Lunch</option>
+        <option value="supper">Supper</option>
+      </select>
+      <button id="quick-export-pdf" class="px-3 py-2 bg-green-600 text-white rounded">Export Served (PDF)</button>
+    </div>
+    <div class="overflow-auto rounded shadow">
+      <table class="w-full">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="p-3 text-left">Reg No</th><th class="p-3 text-left">Name</th><th class="p-3 text-left">Class</th><th class="p-3">Status</th><th class="p-3">% Paid</th><th class="p-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('search-input').addEventListener('input',(e)=>{
+    const q=e.target.value.toLowerCase().trim();
+    const filtered = state.students.filter(s=> s.regNo.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || (s.class||'').toLowerCase().includes(q));
+    container.querySelector('tbody').innerHTML = filtered.map(s=>formatStudentRow(s)).join('');
+    attachStudentTableHandlers();
+  });
+  document.getElementById('filter-select').addEventListener('change',(e)=>{
+    const f=e.target.value; let filtered=state.students;
+    if(f!=='all') filtered = state.students.filter(s=>getEligibilityStatus(s)===f);
+    container.querySelector('tbody').innerHTML = filtered.map(s=>formatStudentRow(s)).join('');
+    attachStudentTableHandlers();
+  });
+  document.getElementById('reset-all-clear').addEventListener('click',async ()=>{
+    if(!confirm('This will CLEAR all daily meals AND END all probation statuses. Proceed?')) return;
+    await resetDailyMeals(true);
+    showAlert('Reset Complete','All daily meals and probation statuses have been cleared.');
+    renderStudentsList(); renderOverview();
+  });
+  document.getElementById('quick-export-pdf').addEventListener('click', ()=>{
+    const meal = document.getElementById('quick-export-meal').value;
+    exportServedPDF(meal);
+  });
+  document.getElementById('export-all-students-csv').addEventListener('click', () => {
+    if (state.students.length === 0) {
+      showAlert('No Data', 'There are no students to export.');
+      return;
+    }
+    const headers = 'REGNO,NAME,CLASS,FULLFEES,REQUIREDPAYMENT,AMOUNTPAID,ISSCHOLARSHIP,PHOTO\n';
+    const rows = state.students.map(s => [s.regNo, s.name, s.class, s.fullFees, s.requiredPayment, s.amountPaid, s.isScholarship, s.photo].join(',')).join('\n');
+    const csv = headers + rows;
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `all-students-backup-${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
+  });
+  attachStudentTableHandlers();
+}
+
+function attachStudentTableHandlers(){
+  document.querySelectorAll('.edit-fees').forEach(btn => {
+    btn.onclick = async ()=>{
+      const reg = btn.dataset.reg;
+      const s = state.students.find(x => x.regNo === reg);
+      if(!s) return;
+      const fullFees = prompt('Full fees (UGX)', s.fullFees) ?? s.fullFees;
+      const requiredPayment = prompt('Required payment (UGX)', s.requiredPayment ?? fullFees) ?? s.requiredPayment;
+      const amountPaid = prompt('Amount paid (UGX)', s.amountPaid ?? 0) ?? s.amountPaid;
+      const isScholar = confirm('Is scholarship? (OK yes, Cancel no)');
+      s.fullFees = Number(fullFees);
+      s.requiredPayment = Number(requiredPayment);
+      s.amountPaid = Number(amountPaid);
+      s.isScholarship = !!isScholar;
+      getEligibilityStatus(s); 
+      await saveData(); 
+      renderStudentsList(); 
+      showAlert('Saved', `${s.name} updated.`);
+    };
+  });
+  document.querySelectorAll('.delete-student').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const reg = btn.dataset.reg;
+      if(!confirm(`Delete ${reg}? This cannot be undone.`)) return;
+      state.students = state.students.filter(s=>s.regNo !== reg);
+      await saveData(); 
+      renderStudentsList(); 
+      showAlert('Deleted', `Student ${reg} removed.`);
+    };
+  });
+  document.querySelectorAll('.probation-toggle').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const reg = btn.dataset.reg;
+      const s = state.students.find(x=>x.regNo === reg);
+      if(!s) return;
+      if(s.onProbation){ 
+        s.onProbation=false; 
+        s.probationUntil=null; 
+        await saveData(); 
+        renderStudentsList(); 
+        showAlert('Probation ended', `${s.name} no longer on probation.`); 
+      }
+      else { 
+        document.getElementById('probation-student-name').textContent = `${s.name} (${s.regNo})`; 
+        probationModal.classList.remove('hidden'); 
+        probationModal.dataset.reg = s.regNo; 
+      }
+    };
+  });
+}
+
+/* Add Students */
+function renderAddStudents(){
+  const c = document.getElementById('add-content');
+  c.innerHTML = `
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-gray-50 p-4 rounded">
+        <h3 class="font-semibold mb-3">Add Single Student</h3>
+        <form id="single-add-form" class="space-y-3">
+          <input id="add-regno" required class="w-full p-2 border rounded" placeholder="Reg No" />
+          <input id="add-name" required class="w-full p-2 border rounded" placeholder="Full name" />
+          <input id="add-class" class="w-full p-2 border rounded" placeholder="Class (e.g. S.3 A)" />
+          <input id="add-fullfees" type="number" class="w-full p-2 border rounded" placeholder="Full fees" />
+          <input id="add-required" type="number" class="w-full p-2 border rounded" placeholder="Required payment" />
+          <input id="add-paid" type="number" class="w-full p-2 border rounded" placeholder="Amount paid" />
+          <div class="flex items-center gap-2">
+            <input id="add-scholar" type="checkbox" />
+            <label for="add-scholar">Scholarship</label>
+          </div>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded" type="submit">Add Student</button>
+        </form>
+      </div>
+      <div class="bg-gray-50 p-4 rounded">
+        <h3 class="font-semibold mb-3">Bulk import (tab-separated)</h3>
+        <p class="text-xs text-gray-600 mb-2">Columns: REGNO, NAME, CLASS, FULLFEES, REQUIREDPAYMENT, AMOUNTPAID, ISSCHOLARSHIP</p>
+        <textarea id="bulk-data-input" rows="10" class="w-full p-2 border rounded" placeholder="Paste data from Excel/Google Sheets - tab separated"></textarea>
+        <div class="mt-2 flex gap-2">
+          <button id="bulk-import-btn" class="px-4 py-2 bg-green-600 text-white rounded">Import</button>
+          <div id="bulk-results" class="text-sm text-gray-700"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('single-add-form').addEventListener('submit',async (e)=>{
+    e.preventDefault();
+    const reg = document.getElementById('add-regno').value.trim().toUpperCase();
+    const name = document.getElementById('add-name').value.trim();
+    if(!reg||!name){ showAlert('Missing','Reg no and name required'); return; }
+    if(state.students.some(s=>s.regNo===reg)){ showAlert('Exists','Student already exists'); return; }
+    const classVal = document.getElementById('add-class').value || 'N/A';
+    const fullFees = Number(document.getElementById('add-fullfees').value) || 0;
+    const requiredPayment = Number(document.getElementById('add-required').value) || fullFees;
+    const amountPaid = Number(document.getElementById('add-paid').value) || 0;
+    const isScholar = document.getElementById('add-scholar').checked;
+    const newS = { regNo:reg, name:name, class:classVal, fullFees, requiredPayment, amountPaid, isScholarship:isScholar, feesPaid:0, photo:'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png', meals:{breakfast:false,lunch:false,supper:false}, onProbation:false, probationUntil:null, qrCode:generateQRCodeData(reg) };
+    getEligibilityStatus(newS);
+    state.students.push(newS); 
+    await saveData(); 
+    showAlert('Added', `${name} added.`); 
+    document.getElementById('single-add-form').reset();
+  });
+  document.getElementById('bulk-import-btn').addEventListener('click', async ()=>{
+    const data = document.getElementById('bulk-data-input').value.trim();
+    const resultEl = document.getElementById('bulk-results');
+    if(!data){ resultEl.innerHTML = '<span class="text-red-600">Paste data first</span>'; return; }
+    const lines = data.split('\n').map(l=>l.trim()).filter(Boolean);
+    const header = lines[0].split(/\t|,/).map(h=>h.trim().toUpperCase());
+    const expected = ['REGNO','NAME','CLASS','FULLFEES','REQUIREDPAYMENT','AMOUNTPAID','ISSCHOLARSHIP'];
+    if(!expected.every(h=>header.includes(h))){ resultEl.innerHTML='<span class="text-red-600">Missing required headers</span>'; return; }
+    let success=0, errors=[];
+    for(let i=1;i<lines.length;i++){
+      const cols = lines[i].split(/\t|,/).map(c=>c.trim());
+      if(cols.length < header.length){ errors.push(`Row ${i+1}: columns mismatch`); continue; }
+      const obj={}; header.forEach((h,idx)=>obj[h]=cols[idx]??'');
+      if(!obj['REGNO']||!obj['NAME']){ errors.push(`Row ${i+1} missing Reg/Name`); continue; }
+      const reg = obj['REGNO'].toUpperCase();
+      if(state.students.some(s=>s.regNo===reg)){ errors.push(`Row ${i+1} ${reg} exists`); continue; }
+      const newS={
+        regNo:reg, name:obj['NAME'], class: obj['CLASS']||'N/A',
+        fullFees: Number(obj['FULLFEES'])||0,
+        requiredPayment: Number(obj['REQUIREDPAYMENT'])||Number(obj['FULLFEES'])||0,
+        amountPaid: Number(obj['AMOUNTPAID'])||0,
+        isScholarship: (obj['ISSCHOLARSHIP']||'').toString().toUpperCase()==='TRUE',
+        feesPaid:0, photo:'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png',
+        meals:{breakfast:false,lunch:false,supper:false}, onProbation:false, probationUntil:null, qrCode:generateQRCodeData(reg)
+      };
+      getEligibilityStatus(newS); 
+      state.students.push(newS); 
+      success++;
+    }
+    await saveData(); 
+    resultEl.innerHTML = `<span class="text-green-700">${success} added</span>` + (errors.length? `<div class="text-red-600">${errors.length} errors<br>${errors.join('<br>')}</div>`:'');
+  });
+}
+
+/* Print: Build pages with 4 cards per A4 */
+function renderPrintView(){
+  const c = document.getElementById('print-content');
+  c.innerHTML = `
+    <div class="space-y-4">
+      <div class="bg-gray-50 p-4 rounded">
+        <h4 class="font-semibold">Bulk Print (4 cards per A4)</h4>
+        <p class="text-sm text-gray-600">Generates pages with 4 cards (2×2). Each card includes a placeholder logo you can replace later.</p>
+        <div class="mt-2 flex gap-2"><button id="bulk-print-btn" class="px-3 py-2 bg-purple-600 text-white rounded">Generate & Print All Cards</button></div>
+      </div>
+
+      <div class="bg-gray-50 p-4 rounded">
+        <h4 class="font-semibold">Export Served List (PDF)</h4>
+        <div class="flex gap-2 mt-2">
+          <select id="pdf-meal-select" class="p-2 border rounded">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch" selected>Lunch</option>
+            <option value="supper">Supper</option>
+          </select>
+          <button id="export-pdf" class="px-3 py-2 bg-green-600 text-white rounded">Export PDF</button>
+          <button id="export-csv" class="px-3 py-2 bg-gray-300 rounded">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow">
+        <h4 class="font-semibold">Single Card Print</h4>
+        <div class="flex gap-2 mt-2">
+          <input id="single-print-input" class="p-2 border rounded flex-grow" placeholder="Reg No e.g. ASS/S1/001" />
+          <button id="single-print-search" class="px-3 py-2 bg-blue-600 text-white rounded">Preview</button>
+        </div>
+        <div id="single-print-area" class="mt-4 hidden p-4 border rounded bg-gray-50"></div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('bulk-print-btn').addEventListener('click', ()=>{
+    const printContainer = document.getElementById('printable-served-container');
+    const box = document.getElementById('printable-served');
+    box.innerHTML = '';
+
+    if (state.students.length === 0) {
+      showAlert('No Students', 'There are no students to print cards for.');
+      return;
+    }
+
+    const perPage = 6;
+    const students = state.students.slice();
+    let qrsToGenerate = [];
+
+    for (let i = 0; i < students.length; i += perPage) {
+      const page = document.createElement('div');
+      page.className = 'print-page';
+      for (let j = 0; j < perPage; j++) {
+        const s = students[i + j];
+        const slot = document.createElement('div');
+        slot.className = 'print-card';
+        if (s) {
+          const qId = 'qr-print-' + s.regNo.replace(/[^\w-]/g, '');
+          slot.innerHTML = `
+            <div style="width:85mm; height:55mm; border:1px solid #eee; border-radius:8px; padding:8px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; background:white; font-family:Inter,sans-serif; color:black;">
+                <div style="font-weight:700; font-size:10pt; color:var(--accent); text-align:center;">Angelika Secondary School</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px;">
+                    <img src="${s.photo}" style="width:55px; height:55px; border-radius:50%; border:2px solid var(--accent); object-fit:cover;">
+                    <div id="${qId}" style="width:70px; height:70px;"></div>
+                </div>
+                <div style="font-size:9pt; text-align:center;">
+                    <div style="font-weight:600;">${s.name}</div>
+                    <div style="font-size:8pt;">${s.regNo} — ${s.class || ''}</div>
+                </div>
+            </div>
+          `;
+          qrsToGenerate.push({ id: qId, data: s.qrCode });
+        }
+        page.appendChild(slot);
+      }
+      box.appendChild(page);
+    }
+
+    // Temporarily make the print container visible for rendering and printing
+    printContainer.classList.add('print-visible');
+
+    // Attach QR codes after they are in the DOM
+    setTimeout(() => {
+      qrsToGenerate.forEach(item => {
+        const qEl = document.getElementById(item.id);
+        if (qEl) new QRCode(qEl, { text: item.data, width: 70, height: 70, colorDark: "#000000", colorLight: "#ffffff" });
+      });
+
+      // Allow a moment for QR codes to render, then print
+      setTimeout(() => {
+        window.print();
+        // Cleanup after print dialog is initiated
+        setTimeout(() => {
+          printContainer.classList.remove('print-visible');
+          box.innerHTML = '';
+        }, 500);
+      }, 350);
+
+    }, 10);
+  });
+
+  document.getElementById('single-print-search').addEventListener('click', ()=>{
+    const reg = document.getElementById('single-print-input').value.trim().toUpperCase();
+    const s = state.students.find(x=>x.regNo===reg);
+    const area = document.getElementById('single-print-area');
+    if(!s){ showAlert('Not found','Student not found'); area.classList.add('hidden'); return; }
+    area.classList.remove('hidden'); area.innerHTML = '';
+    const cardContainer = document.createElement('div');
+    cardContainer.id = 'single-card-to-print';
+    cardContainer.className = 'meal-card mx-auto';
+    area.appendChild(cardContainer);
+    renderMealCard(s, 'single-card-to-print');
+
+    const btn = document.createElement('button');
+    btn.id = 'single-print-btn'; btn.className = 'px-3 py-2 bg-green-600 text-white rounded mt-2 no-print'; btn.textContent = 'Print this card';
+    area.appendChild(btn);
+
+    btn.onclick = () => {
+      const printContainer = document.getElementById('printable-served-container');
+      const box = document.getElementById('printable-served');
+      const cardToPrint = document.getElementById('single-card-to-print');
+      if (!cardToPrint) return;
+
+      box.innerHTML = `<div class="print-page" style="grid-template-columns:1fr; grid-template-rows:1fr; justify-items:center; align-items:start;"><div class="print-card">${cardToPrint.innerHTML}</div></div>`;
+      printContainer.classList.add('print-visible');
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { printContainer.classList.remove('print-visible'); box.innerHTML = ''; }, 500);
+      }, 100);
+    };
+  });
+
+  document.getElementById('export-pdf').addEventListener('click', ()=>{
+    const meal = document.getElementById('pdf-meal-select').value;
+    exportServedPDF(meal);
+  });
+  document.getElementById('export-csv').addEventListener('click', ()=>{
+    const meal = document.getElementById('pdf-meal-select').value;
+    const regs = state.dailyMeals[meal] || [];
+    const rows = regs.map(r=>{
+      const s = state.students.find(x=>x.regNo===r) || {name:'Unknown', class:'-'};
+      return [s.regNo, s.name, s.class];
+    });
+    let csv = 'RegNo,Name,Class\n' + rows.map(r=> r.map(c=> `"${(c+'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `${meal}_served_${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
+  });
+}
+
+/* Settings */
+function renderSettings(){
+  const c = document.getElementById('settings-content');
+  c.innerHTML = `
+    <div class="space-y-4 p-4 bg-gray-50 rounded">
+      <div>
+        <label class="block text-sm font-semibold">Minimum Payment % for Eligibility</label>
+        <input id="min-payment-input" type="number" value="${state.minPaymentPercentage}" class="p-2 border rounded mt-1 w-36" />
+      </div>
+      <div>
+        <label class="block text-sm font-semibold">Default Probation Period (Days)</label>
+        <input id="default-probation-days" type="number" value="${state.defaultProbationDays}" class="p-2 border rounded mt-1 w-36" />
+      </div>
+      <div>
+        <label class="block text-sm font-semibold">Staff Password (admin only)</label>
+        <input id="new-staff-pass" type="password" class="p-2 border rounded mt-1 w-64" placeholder="Leave blank to keep current" />
+        <div class="mt-2 flex gap-2">
+          <button id="save-settings" class="px-4 py-2 bg-green-600 text-white rounded">Save Settings</button>
+          <button id="reset-staff-pass" class="px-4 py-2 bg-gray-200 rounded">Reset staff to default</button>
+          <button id="change-admin-pass" class="px-4 py-2 bg-amber-600 text-white rounded">Change admin password</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('save-settings').addEventListener('click', async ()=>{
+    const mp = Number(document.getElementById('min-payment-input').value);
+    const dp = Number(document.getElementById('default-probation-days').value);
+    if(isNaN(mp)||mp<0||mp>100){ showAlert('Invalid','Enter 0-100 for minimum payment'); return; }
+    if(isNaN(dp)||dp<1){ showAlert('Invalid','Default probation must be >=1'); return; }
+    state.minPaymentPercentage = mp; 
+    state.defaultProbationDays = dp;
+    await saveAdminSettings();
+
+    const newStaff = document.getElementById('new-staff-pass').value;
+    if(newStaff && newStaff.length >=4){ 
+      const h = await hashString(newStaff); 
+      await fetch('/api/passwords', { 
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: 'staffHash', hash: h })
+      });
+      state.passwords.staffHash = h;
+      showAlert('Saved','Settings and staff password updated.'); 
+    }
+    else { 
+      showAlert('Saved','Settings saved.'); 
+    } 
+  });
+  document.getElementById('reset-staff-pass').addEventListener('click', async ()=>{
+    if(!confirm('Reset staff password to default "staff@123"?')) return;
+    const h = await hashString('staff@123');
+    await fetch('/api/passwords', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: 'staffHash', hash: h })
+    });
+    state.passwords.staffHash = h;
+    showAlert('Reset','Staff password reset to staff@123.');
+  });
+  document.getElementById('change-admin-pass').addEventListener('click', async ()=>{
+    const current = prompt('Enter current admin password:'); if(current===null) return;
+    const ch = await hashString(current);
+    if(ch !== state.passwords.adminHash){ showAlert('Invalid','Incorrect current admin password'); return; }
+    const np = prompt('Enter new admin password (min 4 chars):'); if(!np||np.length<4){ showAlert('Invalid','Password too short'); return; }
+    const nh = await hashString(np); 
+    await fetch('/api/passwords', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: 'adminHash', hash: nh })
+    });
+    state.passwords.adminHash = nh;
+    showAlert('Saved','Admin password changed.');
+  });
+}
+
+/* Staff view */
+function renderStaffView(){
+  appContainer.innerHTML = `
+    <div class="p-4 max-w-3xl mx-auto">
+      <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-bold">Meal Point Staff</h2>
+        <div class="flex gap-2"><button id="staff-logout" class="px-3 py-2 bg-red-500 text-white rounded">Logout</button></div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-semibold mb-2">Active Meal</label>
+        <select id="staff-meal-select" class="p-2 border rounded w-48">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch" selected>Lunch</option>
+          <option value="supper">Supper</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <button id="start-scanner" class="flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 0v2h2V4H5zm6 0a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 01-1 1h-2a1 1 0 01-1-1V4zm2 0v2h2V4h-2zM3 10a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zm2 0v2h2v-2H5zm6 0a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 01-1 1h-2a1 1 0 01-1-1v-2zm2 0v2h2v-2h-2z" clip-rule="evenodd" /></svg>
+          <span>QR Scanner</span>
+        </button>
+        <button id="manual-verify-toggle" class="flex items-center justify-center gap-2 px-4 py-3 bg-yellow-400 text-yellow-900 rounded-lg shadow hover:bg-yellow-500 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+          <span>Manual Search</span>
+        </button>
+        <button id="view-served" class="flex items-center justify-center gap-2 px-4 py-3 bg-gray-200 text-gray-700 rounded-lg shadow hover:bg-gray-300 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /><path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" /></svg>
+          <span>View Served</span>
+        </button>
+      </div>
+
+      <div id="manual-verify-area" class="hidden bg-white p-4 rounded shadow relative">
+        <label class="text-sm font-semibold">Reg No or Name</label>
+        <input id="manual-input" class="w-full p-2 border rounded mt-2" placeholder="Start typing..." autocomplete="off" />
+        <div id="typeahead" class="typeahead-dropdown hidden"></div>
+        <div class="flex gap-2 mt-3">
+          <button id="manual-find" class="px-3 py-2 bg-blue-600 text-white rounded">Find</button>
+          <button id="manual-clear" class="px-3 py-2 bg-gray-200 rounded">Clear</button>
+        </div>
+        <div id="manual-result" class="mt-3"></div>
+      </div>
+
+      <div id="staff-stats" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+        <div class="bg-gray-50 p-3 rounded">
+          <p class="text-sm text-gray-600">Breakfast Today</p>
+          <p id="stat-breakfast" class="text-2xl font-bold mt-1">${state.dailyMeals.breakfast.length}</p>
+        </div>
+        <div class="bg-gray-50 p-3 rounded">
+          <p class="text-sm text-gray-600">Lunch Today</p>
+          <p id="stat-lunch" class="text-2xl font-bold mt-1">${state.dailyMeals.lunch.length}</p>
+        </div>
+        <div class="bg-gray-50 p-3 rounded">
+          <p class="text-sm text-gray-600">Supper Today</p>
+          <p id="stat-supper" class="text-2xl font-bold mt-1">${state.dailyMeals.supper.length}</p>
+        </div>
+      </div>
+
+      <div id="scan-result-area" class="mt-4"></div>
+    </div>
+  `;
+  document.getElementById('staff-logout').addEventListener('click', ()=>{ state.currentView='start'; renderApp(); stopScanner(); });
+  document.getElementById('start-scanner').addEventListener('click', ()=>{
+    document.getElementById('manual-verify-area').classList.add('hidden'); startScanner();
+  });
+  document.getElementById('manual-verify-toggle').addEventListener('click', ()=>{
+    const el = document.getElementById('manual-verify-area'); el.classList.toggle('hidden'); document.getElementById('manual-input').focus();
+  });
+  document.getElementById('view-served').addEventListener('click', ()=>{
+    const meal = prompt('Which meal to view? (breakfast / lunch / supper)', 'lunch');
+    if(!meal || !['breakfast','lunch','supper'].includes(meal)){ showAlert('Cancelled','Invalid meal'); return; }
+    const regs = state.dailyMeals[meal] || [];
+    let html = `<div class="p-4 bg-white rounded shadow"><h4 class="font-semibold">${meal.toUpperCase()} Served (${regs.length})</h4><div class="mt-2"><table class="w-full"><thead><tr><th class="p-2 border">#</th><th class="p-2 border">Reg No</th><th class="p-2 border">Name</th></tr></thead><tbody>`;
+    if(regs.length===0) html += '<tr><td colspan="3" class="p-3">No entries</td></tr>';
+    else regs.forEach((r,i)=>{ const s = state.students.find(x=>x.regNo===r)||{name:'Unknown'}; html += `<tr><td class="p-2 border">${i+1}</td><td class="p-2 border">${r}</td><td class="p-2 border">${s.name}</td></tr>`; });
+    html += '</tbody></table></div></div>';
+    document.getElementById('scan-result-area').innerHTML = html;
+  });
+
+  // manual verify typeahead
+  const manualInput = document.getElementById('manual-input');
+  const typeahead = document.getElementById('typeahead');
+  let currentIndex = -1;
+  function buildSuggestions(q){
+    const term = q.trim().toLowerCase();
+    if(!term){ typeahead.innerHTML=''; typeahead.classList.add('hidden'); return; }
+    const matches = state.students.filter(s=> s.regNo.toLowerCase().startsWith(term) || s.name.toLowerCase().includes(term));
+    if(matches.length===0){ typeahead.innerHTML = '<div class="p-2 text-sm text-gray-500">No matches</div>'; typeahead.classList.remove('hidden'); return; }
+    typeahead.innerHTML = matches.map((s,idx)=> `<div class="typeahead-item" data-reg="${s.regNo}" data-idx="${idx}"><strong>${s.regNo}</strong> — ${s.name}</div>`).join('');
+    typeahead.classList.remove('hidden');
+    typeahead.querySelectorAll('.typeahead-item').forEach(it=>it.addEventListener('click', ()=>{ manualInput.value = it.dataset.reg; typeahead.classList.add('hidden'); }));
+  }
+  manualInput.addEventListener('input', (e)=>{ currentIndex=-1; buildSuggestions(e.target.value); });
+  manualInput.addEventListener('keydown', (e)=>{
+    const items = typeahead.querySelectorAll('.typeahead-item');
+    if(e.key==='ArrowDown'){ e.preventDefault(); if(items.length===0) return; currentIndex = Math.min(currentIndex+1, items.length-1); items.forEach(x=>x.classList.remove('active')); items[currentIndex].classList.add('active'); items[currentIndex].scrollIntoView({block:'nearest'}); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); if(items.length===0) return; currentIndex = Math.max(currentIndex-1, 0); items.forEach(x=>x.classList.remove('active')); items[currentIndex].classList.add('active'); items[currentIndex].scrollIntoView({block:'nearest'}); }
+    else if(e.key==='Enter'){ e.preventDefault(); const active = typeahead.querySelector('.typeahead-item.active') || typeahead.querySelector('.typeahead-item'); if(active){ manualInput.value = active.dataset.reg; typeahead.classList.add('hidden'); document.getElementById('manual-find').click(); } else document.getElementById('manual-find').click(); }
+    else if(e.key==='Escape'){ typeahead.classList.add('hidden'); }
+  });
+
+  document.getElementById('manual-clear').addEventListener('click', ()=>{ manualInput.value=''; typeahead.classList.add('hidden'); document.getElementById('manual-result').innerHTML=''; manualInput.focus(); });
+
+  document.getElementById('manual-find').addEventListener('click', ()=>{
+    const v = manualInput.value.trim();
+    if(!v){ showAlert('Enter value','Type reg no or name'); return; }
+    let student = state.students.find(s => s.regNo.toUpperCase() === v.toUpperCase());
+    if(!student){
+      const byName = state.students.filter(s=>s.name.toLowerCase().includes(v.toLowerCase()));
+      if(byName.length===1) student = byName[0];
+      else if(byName.length>1){ document.getElementById('manual-result').innerHTML = byName.map(x=>`<button class="pick btn p-2 w-full text-left mb-1 border rounded" data-reg="${x.regNo}">${x.regNo} — ${x.name}</button>`).join(''); document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',(e)=>{ manualInput.value = e.currentTarget.dataset.reg; document.getElementById('manual-find').click(); })); return; }
+      else { showAlert('Not found','No student matches'); return; }
+    }
+    const resDiv = document.getElementById('manual-result');
+    resDiv.innerHTML = `
+      <div class="p-3 border rounded bg-white">
+        <div class="flex gap-3 items-center">
+          <img src="${student.photo}" style="width:64px;height:64px;border-radius:9999px;object-fit:cover" />
+          <div>
+            <div class="font-bold">${student.name}</div>
+            <div class="text-sm">${student.regNo} — ${student.class || ''}</div>
+            <div class="text-xs mt-1">Paid: ${student.feesPaid}%</div>
+          </div>
+        </div>
+        <div class="mt-3 flex gap-2">
+          <button id="serve-manual" class="px-3 py-2 bg-green-600 text-white rounded">Serve ${document.getElementById('staff-meal-select').value.toUpperCase()}</button>
+          <button id="set-probation-manual" class="px-3 py-2 bg-yellow-500 rounded">Set Probation</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('serve-manual').addEventListener('click', ()=>{
+      const meal = document.getElementById('staff-meal-select').value;
+      const r = serveMeal(student.regNo, meal);
+      if(r.success){ resDiv.innerHTML = `<div class="p-3 bg-green-100 rounded text-green-800 font-semibold">${r.message}</div>`; updateStaffStats(); }
+      else { resDiv.innerHTML = `<div class="p-3 bg-red-100 rounded text-red-800 font-semibold">${r.message}</div>`; }
+    });
+    document.getElementById('set-probation-manual').addEventListener('click', ()=>{
+      probationModal.classList.remove('hidden'); probationModal.dataset.reg = student.regNo; document.getElementById('probation-student-name').textContent = `${student.name} (${student.regNo})`;
+    });
+  });
+}
+
+/* Scanner logic */
+async function startScanner(){
+  try{
+    state.videoStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }});
+    videoFeed.srcObject = state.videoStream; videoFeed.setAttribute('playsinline', true); await videoFeed.play();
+    scannerModal.classList.remove('hidden'); state.isScanning = true; runScannerLoop();
+  } catch(err){
+    console.error(err); showAlert('Camera Error','Could not access the camera. Use Manual Verify instead.'); scannerModal.classList.add('hidden');
+  }
+}
+function stopScanner(){ state.isScanning = false; if(state.animationFrame) cancelAnimationFrame(state.animationFrame); if(state.videoStream) state.videoStream.getTracks().forEach(t=>t.stop()); state.videoStream=null; scannerModal.classList.add('hidden'); scanResultDiv.innerHTML=''; updateStaffStats(); }
+document.getElementById('scanner-close-btn').addEventListener('click', stopScanner);
+
+function runScannerLoop(){
+  if(!state.isScanning) return;
+  const SCAN_WIDTH = 400; // Define a smaller, fixed width for scanning
+  if(videoFeed.readyState === videoFeed.HAVE_ENOUGH_DATA){
+    const aspectRatio = videoFeed.videoWidth / videoFeed.videoHeight;
+    canvasFeed.width = SCAN_WIDTH;
+    canvasFeed.height = SCAN_WIDTH / aspectRatio;
+    const ctx = canvasFeed.getContext('2d'); ctx.drawImage(videoFeed,0,0,canvasFeed.width,canvasFeed.height);
+    const imgData = ctx.getImageData(0,0,canvasFeed.width,canvasFeed.height);
+    const code = jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'dontInvert' });
+    console.log('getting the data');
+    if(code){
+      const qrData = code.data;
+      console.log('QR detected:', qrData);
+      const m = qrData.match(/^MEALCARD-(.*)$/);
+      console.log('before the check '+m);
+      if(m && m[1]){
+        console.log("inside the check");
+        const regNo = m[1].trim().toUpperCase();
+        state.isScanning = false; // Pause scanning
+        const meal = document.getElementById('scanner-meal-select').value;
+        const result = serveMeal(regNo, meal);
+        console.log(result);
+
+        result.then((res)=>{
+          if(res.success){ 
+            scanResultDiv.textContent = 'Access granted:'+res.student.name+' '+'('+regNo+')';
+          }
+          else { 
+            scanResultDiv.textContent = res.message;
+          }
+        })
+      } else {
+         scanResultDiv.innerHTML = `<div class="p-3 bg-red-100 text-red-800 rounded">Invalid QR</div>`;
+        }
+    } else { scanResultDiv.innerHTML = `<div class="p-2 text-gray-500">Scanning...</div>`; }
+  }
+  // If we paused for a successful scan, wait 2s then resume
+  if (!state.isScanning && scannerModal.classList.contains('hidden') === false) {
+    setTimeout(() => { state.isScanning = true; runScannerLoop(); }, 2000);
+  } else {
+    state.animationFrame = requestAnimationFrame(runScannerLoop);
+  }
+}
+
+/* helpers */
+function updateStaffStats(){
+  const elB = document.getElementById('stat-breakfast'); if(elB) elB.textContent = state.dailyMeals.breakfast.length;
+  const elL = document.getElementById('stat-lunch'); if(elL) elL.textContent = state.dailyMeals.lunch.length;
+  const elS = document.getElementById('stat-supper'); if(elS) elS.textContent = state.dailyMeals.supper.length;
+}
+
+/* probation modal actions */
+document.getElementById('cancel-probation').addEventListener('click', ()=>{ probationModal.classList.add('hidden'); probationModal.dataset.reg=''; });
+document.getElementById('save-probation').addEventListener('click', async ()=>{
+  const reg = probationModal.dataset.reg; if(!reg){ showAlert('Error','No student selected'); probationModal.classList.add('hidden'); return; }
+  const days = Number(document.getElementById('probation-days-input').value) || state.defaultProbationDays;
+  const s = state.students.find(x=>x.regNo===reg); if(!s){ showAlert('Error','Student not found'); probationModal.classList.add('hidden'); return; }
+  const until = new Date(); until.setDate(until.getDate() + days); s.onProbation = true; s.probationUntil = until.toISOString(); 
+  await saveData(); 
+  probationModal.classList.add('hidden'); 
+  showAlert('Probation set', `${s.name} is on probation until ${until.toDateString()}`); 
+  if(state.currentView==='admin') renderStudentsList();
+});
+
+/* PDF export served list helper */
+function exportServedPDF(meal){
+  const regs = state.dailyMeals[meal] || [];
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'pt', format:'a4' });
+  const left = 40, top = 60;
+  doc.setFontSize(16); doc.text('Angelika Secondary School — Meal Card System', left, top);
+  doc.setFontSize(12); doc.text(`${meal.toUpperCase()} Served List — ${new Date().toDateString()}`, left, top+20);
+  let y = top + 46; doc.setFontSize(11);
+  doc.text('#', left, y); doc.text('Reg No', left+40, y); doc.text('Name', left+180, y); doc.text('Class', left+420, y);
+  y+=14;
+  regs.forEach((reg,i)=>{
+    const s = state.students.find(x=>x.regNo===reg) || {name:'Unknown', class:'-'};
+    if(y > doc.internal.pageSize.getHeight() - 60){ doc.addPage(); y = 60; }
+    doc.text(String(i+1), left, y); doc.text(reg, left+40, y); doc.text(s.name, left+180, y); doc.text(s.class || '-', left+420, y); y+=14;
+  });
+  const filename = `Angelika_Meal_Report_${meal}_${new Date().toISOString().slice(0,10)}.pdf`;
+  doc.save(filename);
+}
+
+/* router */
+function renderApp(){
+  stopScanner();
+  switch(state.currentView){
+    case 'start': renderStartView(); break;
+    case 'student': renderStudentView(); break;
+    case 'staff-login': renderLoginView('staff'); break;
+    case 'staff': renderStaffView(); break;
+    case 'admin-login': renderLoginView('admin'); break;
+    case 'admin': renderAdminView(); break;
+    default: state.currentView='start'; renderStartView();
+  }
+}
+
+/* student view */
+function renderStudentView(){
+  appContainer.innerHTML = `
+    <div class="p-4 max-w-xl mx-auto">
+      <div class="flex justify-between items-center mb-4"><h2 class="font-bold text-gray-800">Student View</h2><button id="student-home" class="text-gray-600 hover:text-blue-600">Home</button></div>
+      <label class="block text-sm mb-2">Registration number</label>
+      <input id="reg-no-input" class="w-full p-2 border rounded mb-3" placeholder="ASS/S1/001" />
+      <button id="generate-btn" class="px-4 py-2 bg-blue-600 text-white rounded">Display Meal Card</button>
+      <div id="card-display" class="mt-6 hidden">
+        <div id="meal-card" class="meal-card mx-auto"></div>
+        <div class="flex gap-2 justify-center mt-3">
+          <button id="download-card" class="px-3 py-2 bg-green-600 text-white rounded no-print">Download PNG</button>
+          <button id="print-card" class="px-3 py-2 bg-gray-500 text-white rounded no-print">Print</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('student-home').addEventListener('click', ()=>{ state.currentView='start'; renderApp(); });
+  document.getElementById('generate-btn').addEventListener('click', ()=>{
+    const reg = document.getElementById('reg-no-input').value.trim().toUpperCase();
+    const s = state.students.find(x=>x.regNo===reg);
+    if(!s){ showAlert('Not found','That registration number was not found'); return; }
+    renderMealCard(s,'meal-card'); document.getElementById('card-display').classList.remove('hidden');
+  });
+  document.getElementById('download-card').addEventListener('click', ()=>{
+    const card = document.getElementById('meal-card');
+    if(!card){ showAlert('Error','No card to download'); return; }
+    html2canvas(card,{ scale:3, useCORS:true }).then(canvas=>{
+      const a=document.createElement('a');
+      a.href=canvas.toDataURL('image/png');
+      a.download=`mealcard_${Date.now()}.png`;
+      a.click();
+    });
+  });
+}
+
+/* render a single meal card */
+function renderMealCard(student, wrapperId='meal-card'){
+  const container = document.getElementById(wrapperId); if(!container) return;
+  const qrId = `${wrapperId}-qrcode`;
+  container.innerHTML = `
+    <div style="width:85mm; height:55mm; border:1px solid #eee; border-radius:8px; padding:8px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; background:white; font-family:Inter,sans-serif; color:black;">
+      <div style="font-weight:700; font-size:10pt; color:var(--accent); text-align:center;">Angelika Secondary School</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px;">
+          <img src="${student.photo}" style="width:55px; height:55px; border-radius:50%; border:2px solid var(--accent); object-fit:cover;">
+          <div id="${qrId}" style="width:70px; height:70px;"></div>
+      </div>
+      <div style="font-size:9pt; text-align:center;">
+          <div style="font-weight:600;">${student.name}</div>
+          <div style="font-size:8pt;">${student.regNo} — ${student.class || ''}</div>
+      </div>
+    </div>
+  `;
+  const qrContainer = document.getElementById(qrId); qrContainer.innerHTML = ''; new QRCode(qrContainer, { text: student.qrCode, width: 70, height: 70, colorDark: "#000000", colorLight: "#ffffff" });
+}
+
+/* init */
+(async function init(){
+  renderApp();
+  await loadData();
+})();
+</script>
+</body>
+</html>
