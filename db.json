@@ -37,6 +37,2609 @@
       "onProbation": false,
       "probationUntil": null,
       "qrCode": "MEALCARD-TES"
+    },
+    {
+      "regNo": "1007247111",
+      "name": "ABWO CISSY",
+      "class": "S.2 C",
+      "fullFees": "455000",
+      "requiredPayment": "455000",
+      "amountPaid": "180000",
+      "isScholarship": false,
+      "feesPaid": 40,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007247111"
+    },
+    {
+      "regNo": "1007137257",
+      "name": "ACELE RUTH",
+      "class": "S.2 C",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 63,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007137257"
+    },
+    {
+      "regNo": "1007322860",
+      "name": "ACENG PRISCILLA OKELLO",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 63,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007322860"
+    },
+    {
+      "regNo": "1007207784",
+      "name": "ACENG RACHEAL",
+      "class": "S.2 C",
+      "fullFees": "447000",
+      "requiredPayment": "447000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 56,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007207784"
+    },
+    {
+      "regNo": "1007267726",
+      "name": "ACENG SINIVA",
+      "class": "S.2 C",
+      "fullFees": "474000",
+      "requiredPayment": "474000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 63,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007267726"
+    },
+    {
+      "regNo": "1007281214",
+      "name": "ACIO SELSYA NIKELLA",
+      "class": "S.2 C",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 69,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007281214"
+    },
+    {
+      "regNo": "1007372426",
+      "name": "ADERO RACHEAL",
+      "class": "S.2 C",
+      "fullFees": "449000",
+      "requiredPayment": "449000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007372426"
+    },
+    {
+      "regNo": "1007225833",
+      "name": "ADOKORACH PATRICIA",
+      "class": "S.2 C",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007225833"
+    },
+    {
+      "regNo": "1007250404",
+      "name": "ADONGO PATRICIA",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 47,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007250404"
+    },
+    {
+      "regNo": "1007202560",
+      "name": "AGEA KENNETH",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 53,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007202560"
+    },
+    {
+      "regNo": "1007230103",
+      "name": "AGENORWOT LILIAN",
+      "class": "S.2 C",
+      "fullFees": "444000",
+      "requiredPayment": "444000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 90,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007230103"
+    },
+    {
+      "regNo": "1007259521",
+      "name": "AGULLA SOLOMON",
+      "class": "S.2 C",
+      "fullFees": "646000",
+      "requiredPayment": "646000",
+      "amountPaid": "220000",
+      "isScholarship": false,
+      "feesPaid": 34,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007259521"
+    },
+    {
+      "regNo": "1010206902",
+      "name": "AGUTI DAIZY",
+      "class": "S.2 C",
+      "fullFees": "616000",
+      "requiredPayment": "616000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 32,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1010206902"
+    },
+    {
+      "regNo": "1009249257",
+      "name": "AJOK MONICA",
+      "class": "S.2 C",
+      "fullFees": "469000",
+      "requiredPayment": "469000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 64,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009249257"
+    },
+    {
+      "regNo": "1007396948",
+      "name": "AJOK PRISHILLA",
+      "class": "S.2 C",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007396948"
+    },
+    {
+      "regNo": "1007380187",
+      "name": "AKAO GLORIA",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 70,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007380187"
+    },
+    {
+      "regNo": "9900895464",
+      "name": "AKECH MIRRIAM",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "340000",
+      "isScholarship": false,
+      "feesPaid": 71,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-9900895464"
+    },
+    {
+      "regNo": "1007209391",
+      "name": "AKECH NAUME",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007209391"
+    },
+    {
+      "regNo": "1007369909",
+      "name": "AKELLO GLADYS",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 47,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007369909"
+    },
+    {
+      "regNo": "1007280312",
+      "name": "AKELLO PRISCA RODA",
+      "class": "S.2 C",
+      "fullFees": "455000",
+      "requiredPayment": "455000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 55,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007280312"
+    },
+    {
+      "regNo": "1007254617",
+      "name": "AKELLO SALUME(Clan)",
+      "class": "S.2 C",
+      "fullFees": "304000",
+      "requiredPayment": "304000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 33,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007254617"
+    },
+    {
+      "regNo": "1007254716",
+      "name": "AKITE SANDRA(Clan)",
+      "class": "S.2 C",
+      "fullFees": "294000",
+      "requiredPayment": "294000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 34,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007254716"
+    },
+    {
+      "regNo": "1007351884",
+      "name": "AKULLO MERCY",
+      "class": "S.2 C",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 57,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007351884"
+    },
+    {
+      "regNo": "1007247041",
+      "name": "AKULLU IRENE",
+      "class": "S.2 C",
+      "fullFees": "474000",
+      "requiredPayment": "474000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007247041"
+    },
+    {
+      "regNo": "1007198761",
+      "name": "AKULLU PETRA",
+      "class": "S.2 C",
+      "fullFees": "442000",
+      "requiredPayment": "442000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007198761"
+    },
+    {
+      "regNo": "1007309422",
+      "name": "AKWERO GLADYS",
+      "class": "S.2 C",
+      "fullFees": "435000",
+      "requiredPayment": "435000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 92,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007309422"
+    },
+    {
+      "regNo": "1007309028",
+      "name": "ALWOCH DINNAH ONGORA",
+      "class": "S.2 C",
+      "fullFees": "442000",
+      "requiredPayment": "442000",
+      "amountPaid": "150000",
+      "isScholarship": false,
+      "feesPaid": 34,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007309028"
+    },
+    {
+      "regNo": "1007301984",
+      "name": "AMONG ANNET",
+      "class": "S.2 C",
+      "fullFees": "456000",
+      "requiredPayment": "456000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 44,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007301984"
+    },
+    {
+      "regNo": "1007263371",
+      "name": "ANGOM CONNY",
+      "class": "S.2 C",
+      "fullFees": "427000",
+      "requiredPayment": "427000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 23,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007263371"
+    },
+    {
+      "regNo": "1007184724",
+      "name": "ANGOM MONICA RUTH",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 58,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007184724"
+    },
+    {
+      "regNo": "1008886697",
+      "name": "ANYANGO REBECCA KAMILO",
+      "class": "S.2 C",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "170000",
+      "isScholarship": false,
+      "feesPaid": 43,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008886697"
+    },
+    {
+      "regNo": "1008824239",
+      "name": "AOL ANGEL FAITH",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "476000",
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008824239"
+    },
+    {
+      "regNo": "1009581647",
+      "name": "APIO SHING OCEN",
+      "class": "S.2 C",
+      "fullFees": "449000",
+      "requiredPayment": "449000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 67,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009581647"
+    },
+    {
+      "regNo": "1007334301",
+      "name": "APIYO BABRA SOPHIE",
+      "class": "S.2 C",
+      "fullFees": "454000",
+      "requiredPayment": "454000",
+      "amountPaid": "46000",
+      "isScholarship": false,
+      "feesPaid": 10,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007334301"
+    },
+    {
+      "regNo": "1007225499",
+      "name": "ATALA PRISCILLA",
+      "class": "S.2 C",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 50,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007225499"
+    },
+    {
+      "regNo": "1007245867",
+      "name": "ATIMA NAUME MAIRA",
+      "class": "S.2 C",
+      "fullFees": "481000",
+      "requiredPayment": "481000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 21,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007245867"
+    },
+    {
+      "regNo": "1007240405",
+      "name": "AWINO MIRRIAM",
+      "class": "S.2 C",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "260000",
+      "isScholarship": false,
+      "feesPaid": 59,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007240405"
+    },
+    {
+      "regNo": "1009091733",
+      "name": "AWIO BABRA",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009091733"
+    },
+    {
+      "regNo": "1007223195",
+      "name": "AWOR DEBORAH",
+      "class": "S.2 C",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007223195"
+    },
+    {
+      "regNo": "1007301183",
+      "name": "AWOR ELIZABETH",
+      "class": "S.2 C",
+      "fullFees": "449000",
+      "requiredPayment": "449000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007301183"
+    },
+    {
+      "regNo": "1007346023",
+      "name": "AYAA REBECCA KADAGA",
+      "class": "S.2 C",
+      "fullFees": "444000",
+      "requiredPayment": "444000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007346023"
+    },
+    {
+      "regNo": "1007217895",
+      "name": "EGWAR ABRAHAM",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 47,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007217895"
+    },
+    {
+      "regNo": "1007319455",
+      "name": "ETII GALDINE",
+      "class": "S.2 C",
+      "fullFees": "721000",
+      "requiredPayment": "721000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007319455"
+    },
+    {
+      "regNo": "1007491127",
+      "name": "ITWOMU ROBINA",
+      "class": "S.2 C",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007491127"
+    },
+    {
+      "regNo": "1008812281",
+      "name": "KAMIVAVO MAVEL NEBO",
+      "class": "S.2 C",
+      "fullFees": "410000",
+      "requiredPayment": "410000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 49,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008812281"
+    },
+    {
+      "regNo": "1007216160",
+      "name": "KIA BABRA EVE",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 58,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007216160"
+    },
+    {
+      "regNo": "1007243163",
+      "name": "KIA RITAH",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "307000",
+      "isScholarship": false,
+      "feesPaid": 71,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007243163"
+    },
+    {
+      "regNo": "1007223400",
+      "name": "KICA RWOT PATRICIA",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 47,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007223400"
+    },
+    {
+      "regNo": "1007348823",
+      "name": "LAKICA GLORIA",
+      "class": "S.2 C",
+      "fullFees": "474000",
+      "requiredPayment": "474000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007348823"
+    },
+    {
+      "regNo": "1007219431",
+      "name": "LAMARA FIONA",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 53,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007219431"
+    },
+    {
+      "regNo": "1007252488",
+      "name": "LAMARA MIRRIAM",
+      "class": "S.2 C",
+      "fullFees": "442000",
+      "requiredPayment": "442000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007252488"
+    },
+    {
+      "regNo": "1007429917",
+      "name": "MEGUM JOEL",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 53,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007429917"
+    },
+    {
+      "regNo": "1007301261",
+      "name": "MOTO PRISILA",
+      "class": "S.2 C",
+      "fullFees": "435000",
+      "requiredPayment": "435000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007301261"
+    },
+    {
+      "regNo": "1007195521",
+      "name": "MUGISHA BRIAN",
+      "class": "S.2 C",
+      "fullFees": "76000",
+      "requiredPayment": "76000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007195521"
+    },
+    {
+      "regNo": "1010207348",
+      "name": "NAGUDI MARRIAM",
+      "class": "S.2 C",
+      "fullFees": "438000",
+      "requiredPayment": "438000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 23,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1010207348"
+    },
+    {
+      "regNo": "1007310024",
+      "name": "NAMUSOKE FLAVIA",
+      "class": "S.2 C",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007310024"
+    },
+    {
+      "regNo": "1007183738",
+      "name": "OBAL STEVEN",
+      "class": "S.2 C",
+      "fullFees": "435000",
+      "requiredPayment": "435000",
+      "amountPaid": "150000",
+      "isScholarship": false,
+      "feesPaid": 34,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007183738"
+    },
+    {
+      "regNo": "1007270407",
+      "name": "OBEDGIU RONALD",
+      "class": "S.2 C",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 58,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007270407"
+    },
+    {
+      "regNo": "1008045988",
+      "name": "OBUA ARUNA",
+      "class": "S.2 C",
+      "fullFees": "452000",
+      "requiredPayment": "452000",
+      "amountPaid": "140000",
+      "isScholarship": false,
+      "feesPaid": 31,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008045988"
+    },
+    {
+      "regNo": "1007392647",
+      "name": "OCEN ABEL",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 21,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007392647"
+    },
+    {
+      "regNo": "1007261266",
+      "name": "OCEN AMBROSE",
+      "class": "S.2 C",
+      "fullFees": "474000",
+      "requiredPayment": "474000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 53,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007261266"
+    },
+    {
+      "regNo": "1007252082",
+      "name": "OCEN MICHELLE KISHA",
+      "class": "S.2 C",
+      "fullFees": "887000",
+      "requiredPayment": "887000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007252082"
+    },
+    {
+      "regNo": "1007269071",
+      "name": "ODWAR SOLOMON AYEN",
+      "class": "S.2 C",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007269071"
+    },
+    {
+      "regNo": "1007209826",
+      "name": "OGWAL IVAN",
+      "class": "S.2 C",
+      "fullFees": "426000",
+      "requiredPayment": "426000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 59,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007209826"
+    },
+    {
+      "regNo": "1007200715",
+      "name": "OJOK SAMUEL",
+      "class": "S.2 C",
+      "fullFees": "35000",
+      "requiredPayment": "35000",
+      "amountPaid": "35000",
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007200715"
+    },
+    {
+      "regNo": "1007241271",
+      "name": "OKELLO HABRAHAM",
+      "class": "S.2 C",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007241271"
+    },
+    {
+      "regNo": "1007104612",
+      "name": "OKENG IVAN",
+      "class": "S.2 C",
+      "fullFees": "454000",
+      "requiredPayment": "454000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 66,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007104612"
+    },
+    {
+      "regNo": "1007333738",
+      "name": "OKOT JOSHUA",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007333738"
+    },
+    {
+      "regNo": "1010207379",
+      "name": "OKWIR INNOCENT",
+      "class": "S.2 C",
+      "fullFees": "572000",
+      "requiredPayment": "572000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 35,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1010207379"
+    },
+    {
+      "regNo": "1007182013",
+      "name": "OLEKE BRIAN",
+      "class": "S.2 C",
+      "fullFees": "432000",
+      "requiredPayment": "432000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 69,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007182013"
+    },
+    {
+      "regNo": "1010207390",
+      "name": "OLORO HOSEA",
+      "class": "S.2 C",
+      "fullFees": "466000",
+      "requiredPayment": "466000",
+      "amountPaid": "350000",
+      "isScholarship": false,
+      "feesPaid": 75,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1010207390"
+    },
+    {
+      "regNo": "1007277375",
+      "name": "OMARA DANIEL",
+      "class": "S.2 C",
+      "fullFees": "449000",
+      "requiredPayment": "449000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007277375"
+    },
+    {
+      "regNo": "1007152106",
+      "name": "ONGOM PETER JIMMY",
+      "class": "S.2 C",
+      "fullFees": "452000",
+      "requiredPayment": "452000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 55,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007152106"
+    },
+    {
+      "regNo": "1007253289",
+      "name": "ONGOM SAM",
+      "class": "S.2 C",
+      "fullFees": "471000",
+      "requiredPayment": "471000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007253289"
+    },
+    {
+      "regNo": "1007224412",
+      "name": "ONYALA JOSHUA",
+      "class": "S.2 C",
+      "fullFees": "442000",
+      "requiredPayment": "442000",
+      "amountPaid": "130000",
+      "isScholarship": false,
+      "feesPaid": 29,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007224412"
+    },
+    {
+      "regNo": "1007391331",
+      "name": "OPIO JOSHUA",
+      "class": "S.2 C",
+      "fullFees": "451000",
+      "requiredPayment": "451000",
+      "amountPaid": "180000",
+      "isScholarship": false,
+      "feesPaid": 40,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007391331"
+    },
+    {
+      "regNo": "1007332113",
+      "name": "OYUGI LEONARD",
+      "class": "S.2 C",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "90000",
+      "isScholarship": false,
+      "feesPaid": 19,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007332113"
+    },
+    {
+      "regNo": "1007180780",
+      "name": "LOKECH PAUL MICKEY",
+      "class": "S.2 C",
+      "fullFees": "330000",
+      "requiredPayment": "330000",
+      "amountPaid": "330000",
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007180780"
+    },
+    {
+      "regNo": "1007386531",
+      "name": "ODUR BENARD",
+      "class": "S.2 C",
+      "fullFees": "455000",
+      "requiredPayment": "455000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 22,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007386531"
+    },
+    {
+      "regNo": "1007203821",
+      "name": "ABER ELIZABETH",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 50,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007203821"
+    },
+    {
+      "regNo": "1007173854",
+      "name": "ABONG DICKENS",
+      "class": "S.2 G",
+      "fullFees": "420000",
+      "requiredPayment": "420000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 95,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007173854"
+    },
+    {
+      "regNo": "1007229441",
+      "name": "ACEN MERCY 001",
+      "class": "S.2 G",
+      "fullFees": "454000",
+      "requiredPayment": "454000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007229441"
+    },
+    {
+      "regNo": "1009633128",
+      "name": "ACEN MERCY FAITH",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009633128"
+    },
+    {
+      "regNo": "1007300588",
+      "name": "ACEN VIOLET",
+      "class": "S.2 G",
+      "fullFees": "475000",
+      "requiredPayment": "475000",
+      "amountPaid": "150000",
+      "isScholarship": false,
+      "feesPaid": 32,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007300588"
+    },
+    {
+      "regNo": "1007349830",
+      "name": "ACHOLA PATRICIA SHERRY",
+      "class": "S.2 G",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007349830"
+    },
+    {
+      "regNo": "1007966046",
+      "name": "ACHOLA RACHEAL",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "152000",
+      "isScholarship": false,
+      "feesPaid": 35,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007966046"
+    },
+    {
+      "regNo": "1007181863",
+      "name": "ACIO DEBORAH",
+      "class": "S.2 G",
+      "fullFees": "447000",
+      "requiredPayment": "447000",
+      "amountPaid": "370000",
+      "isScholarship": false,
+      "feesPaid": 83,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007181863"
+    },
+    {
+      "regNo": "1007152094",
+      "name": "ACUR HARON GILBERT",
+      "class": "S.2 G",
+      "fullFees": "454000",
+      "requiredPayment": "454000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 55,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007152094"
+    },
+    {
+      "regNo": "1007244932",
+      "name": "ADIKINI PATRICIA",
+      "class": "S.2 G",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007244932"
+    },
+    {
+      "regNo": "1007199779",
+      "name": "ADONG BETTY NAUME",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "230000",
+      "isScholarship": false,
+      "feesPaid": 57,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007199779"
+    },
+    {
+      "regNo": "1008074204",
+      "name": "AGENORWOT LILLIAN AKIDI",
+      "class": "S.2 G",
+      "fullFees": "448000",
+      "requiredPayment": "448000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 56,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008074204"
+    },
+    {
+      "regNo": "1009491407",
+      "name": "AJOK EVE",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 75,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009491407"
+    },
+    {
+      "regNo": "1007484154",
+      "name": "AKANYO RITAH",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007484154"
+    },
+    {
+      "regNo": "1007278224",
+      "name": "AKAO LUCKY",
+      "class": "S.2 G",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 63,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007278224"
+    },
+    {
+      "regNo": "1007410246",
+      "name": "AKAO SARAFINA",
+      "class": "S.2 G",
+      "fullFees": "442000",
+      "requiredPayment": "442000",
+      "amountPaid": "280000",
+      "isScholarship": false,
+      "feesPaid": 63,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007410246"
+    },
+    {
+      "regNo": "1007301131",
+      "name": "AKELLO EUNICE",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 93,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007301131"
+    },
+    {
+      "regNo": "1007353587",
+      "name": "AKELLO MARIA",
+      "class": "S.2 G",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "157000",
+      "isScholarship": false,
+      "feesPaid": 33,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007353587"
+    },
+    {
+      "regNo": "1008881822",
+      "name": "AKELLO MERCY",
+      "class": "S.2 G",
+      "fullFees": "442000",
+      "requiredPayment": "442000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008881822"
+    },
+    {
+      "regNo": "1007184631",
+      "name": "AKELLO TREDA NOVELLA",
+      "class": "S.2 G",
+      "fullFees": "449000",
+      "requiredPayment": "449000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007184631"
+    },
+    {
+      "regNo": "1008923157",
+      "name": "AKELLO VERONICA",
+      "class": "S.2 G",
+      "fullFees": "456000",
+      "requiredPayment": "456000",
+      "amountPaid": "230000",
+      "isScholarship": false,
+      "feesPaid": 50,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008923157"
+    },
+    {
+      "regNo": "1007254048",
+      "name": "AKICA BRIDGET",
+      "class": "S.2 G",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007254048"
+    },
+    {
+      "regNo": "1007235695",
+      "name": "AKOT DANIELLA",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 58,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007235695"
+    },
+    {
+      "regNo": "1007274742",
+      "name": "AKULLO RACHEAL PEACE",
+      "class": "S.2 G",
+      "fullFees": "447000",
+      "requiredPayment": "447000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 56,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007274742"
+    },
+    {
+      "regNo": "1007225822",
+      "name": "AKULLU ANGELLA",
+      "class": "S.2 G",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007225822"
+    },
+    {
+      "regNo": "1007394653",
+      "name": "AKULLU IRENE FORTUNATE",
+      "class": "S.2 G",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007394653"
+    },
+    {
+      "regNo": "1007167967",
+      "name": "AKUMU PATRICIA",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 58,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007167967"
+    },
+    {
+      "regNo": "1007203769",
+      "name": "AKWII WENDY MARTHA",
+      "class": "S.2 G",
+      "fullFees": "454000",
+      "requiredPayment": "454000",
+      "amountPaid": "40000",
+      "isScholarship": false,
+      "feesPaid": 9,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007203769"
+    },
+    {
+      "regNo": "1007222056",
+      "name": "ALEGI DARIOUS",
+      "class": "S.2 G",
+      "fullFees": "474000",
+      "requiredPayment": "474000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007222056"
+    },
+    {
+      "regNo": "1007232812",
+      "name": "ALIMOCAN PROSSY",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 50,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007232812"
+    },
+    {
+      "regNo": "1009158730",
+      "name": "ALOYO JUDITH",
+      "class": "S.2 G",
+      "fullFees": "475000",
+      "requiredPayment": "475000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 53,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009158730"
+    },
+    {
+      "regNo": "1007209692",
+      "name": "ALWEDO SARAH",
+      "class": "S.2 G",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 23,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007209692"
+    },
+    {
+      "regNo": "1007078216",
+      "name": "AMONG SHARON RESTUTER",
+      "class": "S.2 G",
+      "fullFees": "455000",
+      "requiredPayment": "455000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 66,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007078216"
+    },
+    {
+      "regNo": "1007301906",
+      "name": "AMONGI PRISCILLA OGWANG",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "150000",
+      "isScholarship": false,
+      "feesPaid": 35,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007301906"
+    },
+    {
+      "regNo": "1007079538",
+      "name": "AMUGE DAPHINE",
+      "class": "S.2 G",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007079538"
+    },
+    {
+      "regNo": "1007298536",
+      "name": "AMUGE PEROPETRA",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 50,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007298536"
+    },
+    {
+      "regNo": "1007314784",
+      "name": "AMUGE ZAINA",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007314784"
+    },
+    {
+      "regNo": "1009287095",
+      "name": "ANENA PROSSY LAMARO",
+      "class": "S.2 G",
+      "fullFees": "441000",
+      "requiredPayment": "441000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 45,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009287095"
+    },
+    {
+      "regNo": "1007280403",
+      "name": "ANOM RONALD",
+      "class": "S.2 G",
+      "fullFees": "473000",
+      "requiredPayment": "473000",
+      "amountPaid": "250000",
+      "isScholarship": false,
+      "feesPaid": 53,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007280403"
+    },
+    {
+      "regNo": "1008261619",
+      "name": "ANYOKORIT FLAVIA",
+      "class": "S.2 G",
+      "fullFees": "876000",
+      "requiredPayment": "876000",
+      "amountPaid": "400000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008261619"
+    },
+    {
+      "regNo": "1007264230",
+      "name": "APIO VIVIAN",
+      "class": "S.2 G",
+      "fullFees": "455000",
+      "requiredPayment": "455000",
+      "amountPaid": "350000",
+      "isScholarship": false,
+      "feesPaid": 77,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007264230"
+    },
+    {
+      "regNo": "1009222956",
+      "name": "APWOYORWOT SANDRA",
+      "class": "S.2 G",
+      "fullFees": "400000",
+      "requiredPayment": "400000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 75,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1009222956"
+    },
+    {
+      "regNo": "1007184417",
+      "name": "ATINO RACHEAL",
+      "class": "S.2 G",
+      "fullFees": "474000",
+      "requiredPayment": "474000",
+      "amountPaid": "195000",
+      "isScholarship": false,
+      "feesPaid": 41,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007184417"
+    },
+    {
+      "regNo": "1007209390",
+      "name": "ATINO WINNIE PRECIOUS",
+      "class": "S.2 G",
+      "fullFees": "473000",
+      "requiredPayment": "473000",
+      "amountPaid": "300000",
+      "isScholarship": false,
+      "feesPaid": 63,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007209390"
+    },
+    {
+      "regNo": "1007344156",
+      "name": "ATOO PETRANELLA",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 47,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007344156"
+    },
+    {
+      "regNo": "1007203505",
+      "name": "ATYANG PRISCA MYHRA",
+      "class": "S.2 G",
+      "fullFees": "467000",
+      "requiredPayment": "467000",
+      "amountPaid": "100000",
+      "isScholarship": false,
+      "feesPaid": 21,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007203505"
+    },
+    {
+      "regNo": "1007208151",
+      "name": "AUMA MIRRIAM LOY",
+      "class": "S.2 G",
+      "fullFees": "461000",
+      "requiredPayment": "461000",
+      "amountPaid": "220000",
+      "isScholarship": false,
+      "feesPaid": 48,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007208151"
+    },
+    {
+      "regNo": "1007301031",
+      "name": "AWOR FILLY",
+      "class": "S.2 G",
+      "fullFees": "464000",
+      "requiredPayment": "464000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 43,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007301031"
+    },
+    {
+      "regNo": "1008789175",
+      "name": "AWOR JACKLINE",
+      "class": "S.2 G",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 42,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008789175"
+    },
+    {
+      "regNo": "1007298821",
+      "name": "AYOO PRISCILLA",
+      "class": "S.2 G",
+      "fullFees": 0,
+      "requiredPayment": 0,
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 100,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007298821"
+    },
+    {
+      "regNo": "1007932076",
+      "name": "BIRUNGI WHITNEY EYUTA",
+      "class": "S.2 G",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007932076"
+    },
+    {
+      "regNo": "1010125744",
+      "name": "EBONG EMMANUEL",
+      "class": "S.2 G",
+      "fullFees": "430000",
+      "requiredPayment": "430000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 47,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1010125744"
+    },
+    {
+      "regNo": "1007353211",
+      "name": "EBONG JACKOB OKORI",
+      "class": "S.2 G",
+      "fullFees": "435000",
+      "requiredPayment": "435000",
+      "amountPaid": "170000",
+      "isScholarship": false,
+      "feesPaid": 39,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007353211"
+    },
+    {
+      "regNo": "1008110618",
+      "name": "EMONG LOYCE",
+      "class": "S.2 G",
+      "fullFees": "476000",
+      "requiredPayment": "476000",
+      "amountPaid": "220000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1008110618"
+    },
+    {
+      "regNo": "1007259732",
+      "name": "EPOLU EMMANUEL",
+      "class": "S.2 G",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007259732"
+    },
+    {
+      "regNo": "1007351793",
+      "name": "FATINA YUSUF",
+      "class": "S.2 G",
+      "fullFees": "437000",
+      "requiredPayment": "437000",
+      "amountPaid": "200000",
+      "isScholarship": false,
+      "feesPaid": 46,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007351793"
+    },
+    {
+      "regNo": "1006938605",
+      "name": "KATHIMA DAPHINE BANGWANA",
+      "class": "S.2 G",
+      "fullFees": "460000",
+      "requiredPayment": "460000",
+      "amountPaid": 0,
+      "isScholarship": false,
+      "feesPaid": 0,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1006938605"
+    },
+    {
+      "regNo": "1007186946",
+      "name": "KIA EVE RACHEL",
+      "class": "S.2 G",
+      "fullFees": "451000",
+      "requiredPayment": "451000",
+      "amountPaid": "380000",
+      "isScholarship": false,
+      "feesPaid": 84,
+      "photo": "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png",
+      "meals": {
+        "breakfast": false,
+        "lunch": false,
+        "supper": false
+      },
+      "onProbation": false,
+      "probationUntil": null,
+      "qrCode": "MEALCARD-1007186946"
     }
   ],
   "dailyMeals": {
@@ -52,5 +2655,5 @@
     "adminHash": "7676aaafb027c825bd9abab78b234070e702752f625b752e55e55b48e607e358",
     "staffHash": "b5465d786a2b98bbd4b8b798da4f86b34c52f64dc9a382b50c0fdb0f73f8baf1"
   },
-  "lastMealDate": "Sun Oct 19 2025"
+  "lastMealDate": "Tue Oct 21 2025"
 }
